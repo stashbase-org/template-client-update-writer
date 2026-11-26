@@ -3,89 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical guide to writing client updates from your own notes and reports.">
+  <meta name="description" content="One folder per client. Clear updates without mixing accounts.">
   <title>Client Update Writer</title>
-  <link rel="stylesheet" href="assets/guide.css">
-  <script src="assets/guide.js" defer></script>
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="assets/dashboard.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#prompts">Skip to prompts</a>
-  <main>
-    <header class="page-header">
-      <div class="header-line"><span class="eyebrow">Workspace guide</span><a href="README.md">Read the full guide</a></div>
-      <h1>Client Update Writer</h1>
-      <p class="intro">Your notes and reports. Clear updates for every client.</p>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <section id="prompts" aria-labelledby="prompts-heading">
-      <div class="section-heading">
-        <div><h2 id="prompts-heading">Prompts</h2><p>Copy into Chat. Replace <span class="placeholder">[client]</span> with the client's name.</p></div>
-        <span class="section-note">Start with “Set me up.”</span>
+  <div class="toast" id="toast" hidden>
+    <span id="toast-text" role="status" aria-live="polite"></span>
+    <button type="button" id="retry" hidden>Retry</button>
+    <button type="button" id="toast-close" aria-label="Close" title="Close">×</button>
+  </div>
+
+  <section class="banner" aria-label="Illustration of isolated client folders, a structured client update, and a sent message">
+    <img src="./assets/banner.svg" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
+  </section>
+
+  <main class="page" id="main-content">
+    <div class="page-icon" role="img" aria-label="Client updates">📬</div>
+    <h1 class="title">Client Update Writer</h1>
+    <p class="subtitle">One folder per client. Clear updates without mixing accounts.</p>
+
+    <!-- Copy icon: Lucide (lucide.dev), ISC license. See assets/lucide-LICENSE.txt. -->
+    <div class="say" id="say-bar" aria-label="Quick prompts to copy into Chat"></div>
+
+    <aside class="callout" id="example-callout" hidden>
+      <span class="callout-icon" aria-hidden="true">💡</span>
+      <p>Showing two sample clients (<strong>Roam Coffee</strong> &amp; <strong>Kite Labs</strong>). Say <code>Set me up.</code> in Chat to safely replace them with yours—any real files you add stay untouched.</p>
+    </aside>
+
+    <div class="views" role="tablist" aria-label="Views">
+      <button type="button" role="tab" class="tab" data-view="table" aria-selected="true">
+        <span data-icon="table"></span>Clients
+      </button>
+      <button type="button" role="tab" class="tab" data-view="cards" aria-selected="false">
+        <span data-icon="cards"></span>Gallery
+      </button>
+      <span class="views-meta" id="summary-line"></span>
+      <div class="views-actions">
+        <a class="profile-btn" href="context/profile.md">
+          <span data-icon="user"></span>My profile
+        </a>
+        <a class="guide-link" href="README.md">Guide</a>
       </div>
-      <!-- Copy icon: Lucide, ISC license. See assets/lucide-LICENSE.txt. -->
-      <div class="table-frame">
-        <table class="prompts-table">
-          <caption class="sr-only">Tasks and prompts to copy into Chat</caption>
-          <thead><tr><th scope="col">Task</th><th scope="col">Say in Chat</th></tr></thead>
-          <tbody>
-          <tr class="setup-row">
-            <th scope="row"><span class="task-name">Set up</span><span class="task-hint">Start with your work and first client.</span></th>
-            <td><div class="prompt-wrap"><p class="prompt-text" id="setup-prompt">Set me up.</p><button type="button" class="copy-button" data-copy-target="setup-prompt" aria-label="Copy set up prompt" title="Copy prompt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="task-name">Weekly update</span><span class="task-hint">Bring this week's notes.</span></th>
-            <td><div class="prompt-wrap"><p class="prompt-text" id="weekly-prompt">Write this week's update for <span class="placeholder">[client]</span> from these notes.</p><button type="button" class="copy-button" data-copy-target="weekly-prompt" aria-label="Copy weekly update prompt" title="Copy prompt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="task-name">Report results</span><span class="task-hint">Add a report or campaign data.</span></th>
-            <td><div class="prompt-wrap"><p class="prompt-text" id="results-prompt">Summarize this report for <span class="placeholder">[client]</span>, including results and next steps.</p><button type="button" class="copy-button" data-copy-target="results-prompt" aria-label="Copy report results prompt" title="Copy prompt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="task-name">Revise a draft</span><span class="task-hint">Choose an existing update.</span></th>
-            <td><div class="prompt-wrap"><p class="prompt-text" id="revise-prompt">Shorten this update and put the request first.</p><button type="button" class="copy-button" data-copy-target="revise-prompt" aria-label="Copy revise a draft prompt" title="Copy prompt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="task-name">Add a client</span><span class="task-hint">Share their background.</span></th>
-            <td><div class="prompt-wrap"><p class="prompt-text" id="client-prompt">Add a client: <span class="placeholder">[client]</span>. Here is their background.</p><button type="button" class="copy-button" data-copy-target="client-prompt" aria-label="Copy add a client prompt" title="Copy prompt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <noscript><p>Select a prompt and copy it into Chat.</p></noscript>
-    </section>
-
-    <div class="resources">
-      <section class="files-section" aria-labelledby="files-heading">
-        <div class="section-heading"><div><h2 id="files-heading">Your files</h2><p>Paste material in Chat, or put it in the client's folder.</p></div></div>
-        <div class="table-frame">
-          <table class="files-table">
-            <caption class="sr-only">Where client background, source material, and updates are kept</caption>
-            <thead><tr><th scope="col">Content</th><th scope="col">Location</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Client background</th><td><code>context/clients/&lt;client&gt;.md</code></td></tr>
-              <tr><th scope="row">Source material</th><td><code>references/&lt;client&gt;/</code></td></tr>
-              <tr><th scope="row">Finished updates</th><td><code>updates/&lt;client&gt;/</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="file-note">Shared writing preferences: <a href="context/profile.md">your profile</a>.</p>
-      </section>
-
-      <!-- BEGIN TEMPLATE EXAMPLE -->
-      <aside class="example" aria-labelledby="example-heading">
-        <div class="section-heading"><div><h2 id="example-heading">Worked example</h2><p>A fictional client, from notes to emails.</p></div></div>
-        <nav class="example-links" aria-label="Worked example files">
-          <a href="context/clients/example-client.md"><span>Client background</span><span class="link-meta">Context</span></a>
-          <a href="references/example-client/campaign-notes.md"><span>Two weeks of notes</span><span class="link-meta">Source</span></a>
-          <a href="updates/example-client/2026-11-06-weekly-campaign-update.md"><span>First update</span><span class="link-meta">Draft</span></a>
-          <a href="updates/example-client/2026-11-13-weekly-campaign-update.md"><span>Follow-up update</span><span class="link-meta">Draft</span></a>
-        </nav>
-      </aside>
-      <!-- END TEMPLATE EXAMPLE -->
     </div>
 
-    <footer>Review your saved update, then send it through your usual channel.</footer>
+    <section id="view-table" aria-label="Clients table"></section>
+    <section id="view-cards" hidden aria-label="Clients gallery"></section>
+
+    <section class="howto" aria-labelledby="howto-heading">
+      <div class="howto-head">
+        <h2 id="howto-heading">Prompts &amp; workflow</h2>
+        <span class="howto-sub">Click any prompt to copy into Chat.</span>
+      </div>
+      <div class="howto-grid">
+        <div class="howto-list">
+          <div class="howto-row" id="howto-setup-row">
+            <span class="howto-label">Set up</span>
+            <button type="button" class="prompt-pill" data-copy-text="Set me up." title="Click to copy">
+              <span>Set me up.</span>
+              <span class="copy-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="howto-row">
+            <span class="howto-label">Weekly update</span>
+            <button type="button" class="prompt-pill" data-copy-text="Write this week's update for [client] from these notes." title="Click to copy">
+              <span>Write this week's update for <mark>[client]</mark> from these notes.</span>
+              <span class="copy-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="howto-row">
+            <span class="howto-label">Revise draft</span>
+            <button type="button" class="prompt-pill" data-copy-text="Shorten this update and put what needs approval first." title="Click to copy">
+              <span>Shorten this update and put what needs approval first.</span>
+              <span class="copy-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="howto-row">
+            <span class="howto-label">Mark sent / reply</span>
+            <button type="button" class="prompt-pill" data-copy-text="Sent to [client]." title="Click to copy">
+              <span>Sent to <mark>[client]</mark>.</span>
+              <span class="copy-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="howto-row">
+            <span class="howto-label">Add a client</span>
+            <button type="button" class="prompt-pill" data-copy-text="Add a client: [client]." title="Click to copy">
+              <span>Add a client: <mark>[client]</mark>.</span>
+              <span class="copy-mark" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="folders-box" aria-label="Workspace structure">
+          <h3>One folder per client</h3>
+          <ul class="folder-list">
+            <li><code>clients/&lt;client&gt;/profile.md</code><span>Reader, channel, goals, and tone</span></li>
+            <li><code>clients/&lt;client&gt;/references/</code><span>Weekly notes, exports, and replies</span></li>
+            <li><code>clients/&lt;client&gt;/updates/</code><span>Saved weekly and monthly drafts</span></li>
+          </ul>
+          <p class="folders-foot">Review saved copy before sending through your usual channel.</p>
+        </aside>
+      </div>
+    </section>
+
+    <noscript><p class="empty">Enable JavaScript to view and update clients from <code>assets/clients.json</code>.</p></noscript>
   </main>
 </body>
 </html>

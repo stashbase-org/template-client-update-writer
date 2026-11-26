@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724" width="2172" height="724">
+  <!-- Line art on a transparent background: warm-gray strokes with soft pastel fills
+       matching StashBase's Notion-style dashboard aesthetic.
+       All elements sit cleanly inside the visible crop band (y 210 to 520). -->
+  <g fill="none" stroke="#6b665f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 16)">
+
+    <!-- Ground baseline -->
+    <path d="M 180 500 H 1995"/>
+
+    <!-- Folder 1 (warm brand client): isolated folder with coral tab + coffee cup motif -->
+    <g>
+      <path d="M 272 304 H 348 L 368 332 H 498 C 510 332 518 340 518 352 V 484 C 518 494 510 500 500 500 H 272 C 260 500 252 492 252 480 V 324 C 252 312 260 304 272 304 Z" fill="#e58283"/>
+      <rect x="276" y="276" width="176" height="68" rx="10" fill="#fffaf0"/>
+      <path d="M 252 350 C 252 338 260 330 272 330 H 498 C 510 330 518 338 518 350 V 482 C 518 492 510 500 500 500 H 270 C 258 500 252 492 252 482 Z" fill="#ffffff"/>
+      <!-- Tiny tag + lines inside folder 1 -->
+      <rect x="282" y="362" width="76" height="22" rx="11" fill="#f2e49d" stroke-width="3.6"/>
+      <path d="M 284 412 H 436 M 284 438 H 396 M 284 464 H 362" stroke-width="4.2"/>
+      <!-- Mini coffee cup silhouette -->
+      <path d="M 442 422 H 486 L 480 468 H 448 Z" fill="#f2e49d" stroke-width="3.6"/>
+      <path d="M 438 422 H 490 M 456 408 Q 459 400 456 394 M 472 408 Q 475 400 472 394" stroke-width="3.4"/>
+    </g>
+
+    <!-- Folder 2 (B2B data client): isolated folder with sage-green tab + mini chart -->
+    <g>
+      <path d="M 578 304 H 654 L 674 332 H 794 C 806 332 814 340 814 352 V 484 C 814 494 806 500 796 500 H 578 C 566 500 558 492 558 480 V 324 C 558 312 566 304 578 304 Z" fill="#cee7aa"/>
+      <rect x="582" y="276" width="168" height="68" rx="10" fill="#ffffff"/>
+      <path d="M 558 350 C 558 338 566 330 578 330 H 794 C 806 330 814 338 814 350 V 482 C 814 492 806 500 796 500 H 576 C 564 500 558 492 558 482 Z" fill="#ffffff"/>
+      <!-- Mini bar chart inside folder 2 -->
+      <rect x="594" y="424" width="28" height="44" rx="5" fill="#e58283" stroke-width="3.6"/>
+      <rect x="634" y="396" width="28" height="72" rx="5" fill="#f2e49d" stroke-width="3.6"/>
+      <rect x="674" y="368" width="28" height="100" rx="5" fill="#cee7aa" stroke-width="3.6"/>
+      <path d="M 724 388 H 782 M 724 414 H 770 M 724 440 H 784" stroke-width="4"/>
+    </g>
+
+    <!-- Center: Clean Client Update Composer / Summary Sheet -->
+    <g>
+      <rect x="892" y="220" width="448" height="280" rx="18" fill="#ffffff"/>
+      <!-- Window header band -->
+      <path d="M 892 238 C 892 228 900 220 910 220 H 1322 C 1332 220 1340 228 1340 238 V 268 H 892 Z" fill="#fffaf0"/>
+      <circle cx="924" cy="244" r="6" fill="#e58283" stroke="none"/>
+      <circle cx="946" cy="244" r="6" fill="#f2e49d" stroke="none"/>
+      <circle cx="968" cy="244" r="6" fill="#cee7aa" stroke="none"/>
+      <path d="M 892 268 H 1340" stroke-width="3.6"/>
+
+      <!-- Status badge + subject line -->
+      <rect x="928" y="292" width="114" height="28" rx="14" fill="#cee7aa" stroke-width="3.6"/>
+      <path d="M 948 306 L 957 314 L 972 299" stroke-width="3.8"/>
+      <path d="M 984 306 H 1022" stroke-width="3.8"/>
+
+      <rect x="1062" y="292" width="242" height="28" rx="8" fill="#f7f5ee" stroke-width="3.4"/>
+      <path d="M 1082 306 H 1244" stroke-width="3.8"/>
+
+      <!-- Structured update blocks -->
+      <rect x="928" y="340" width="376" height="58" rx="10" fill="#fffaf0" stroke-width="3.6"/>
+      <circle cx="954" cy="369" r="9" fill="#f2e49d" stroke-width="3.4"/>
+      <path d="M 978 361 H 1218 M 978 380 H 1164" stroke-width="3.8"/>
+
+      <rect x="928" y="416" width="178" height="58" rx="10" fill="#f2e49d" stroke-width="3.6"/>
+      <path d="M 950 438 H 1054 M 950 457 H 1084" stroke-width="3.8"/>
+
+      <rect x="1126" y="416" width="178" height="58" rx="10" fill="#cee7aa" stroke-width="3.6"/>
+      <path d="M 1148 438 H 1252 M 1148 457 H 1276" stroke-width="3.8"/>
+    </g>
+
+    <!-- Right: Sent Envelope + Paper Plane -->
+    <g>
+      <!-- Envelope resting cleanly on baseline -->
+      <rect x="1456" y="352" width="218" height="148" rx="14" fill="#ffffff"/>
+      <path d="M 1460 358 L 1565 434 L 1670 358" fill="#fffaf0"/>
+      <path d="M 1462 494 L 1532 436 M 1668 494 L 1598 436" stroke-width="4.2"/>
+      <!-- Seal badge -->
+      <circle cx="1565" cy="432" r="22" fill="#cee7aa" stroke-width="4"/>
+      <path d="M 1554 432 L 1562 440 L 1577 424" stroke-width="4.2"/>
+
+      <!-- Curved dashed flight trail -->
+      <path d="M 1648 344 C 1682 308 1718 294 1756 284" stroke-dasharray="10 12" stroke-width="4"/>
+
+      <!-- Paper plane -->
+      <g transform="translate(1748 228) rotate(-8)">
+        <path d="M 0 54 L 146 0 L 96 108 L 58 72 Z" fill="#ffffff"/>
+        <path d="M 146 0 L 58 72 L 62 104 L 84 82" fill="#f2e49d"/>
+      </g>
+
+      <!-- Subtle sparkles -->
+      <path d="M 1424 282 L 1430 296 L 1444 302 L 1430 308 L 1424 322 L 1418 308 L 1404 302 L 1418 296 Z" fill="#f2e49d" stroke-width="3.4"/>
+      <path d="M 1916 336 L 1920 346 L 1930 350 L 1920 354 L 1916 364 L 1912 354 L 1902 350 L 1912 346 Z" fill="#e58283" stroke-width="3.2"/>
+      <path d="M 1676 238 L 1680 248 L 1690 252 L 1680 256 L 1676 266 L 1672 256 L 1662 252 L 1672 248 Z" fill="#cee7aa" stroke-width="3.2"/>
+    </g>
+
+  </g>
+</svg>

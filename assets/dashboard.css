@@ -1,0 +1,725 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #37352f;
+  --muted: rgba(55, 53, 47, 0.65);
+  --faint: rgba(55, 53, 47, 0.45);
+  --line: rgba(55, 53, 47, 0.09);
+  --line-strong: rgba(55, 53, 47, 0.22);
+  --hover: rgba(55, 53, 47, 0.06);
+  --hover-soft: rgba(55, 53, 47, 0.03);
+  --pop: #ffffff;
+  --pop-shadow: rgba(15, 15, 15, 0.05) 0 0 0 1px, rgba(15, 15, 15, 0.1) 0 3px 6px, rgba(15, 15, 15, 0.2) 0 9px 24px;
+  --card: #ffffff;
+  --card-shadow: rgba(15, 15, 15, 0.07) 0 0 0 1px, rgba(15, 15, 15, 0.06) 0 2px 4px;
+
+  /* Notion-style banner + accent palette (shared family with LinkedIn Ghostwriter & Workout Tracker) */
+  --banner: #ecebe7;
+  --callout-bg: #f7f6f3;
+  --btn-accent: #3a86b5;
+  --btn-accent-hover: #2f77a4;
+
+  --t-gray: rgba(227, 226, 224, 0.6); --f-gray: #32302c; --d-gray: #91918e;
+  --t-coral: rgba(229, 130, 131, 0.3); --f-coral: #6b2a2b; --d-coral: #d9686a;
+  --t-yellow: rgba(242, 228, 157, 0.65); --f-yellow: #5c4d12; --d-yellow: #cfb23a;
+  --t-green: rgba(206, 231, 170, 0.7); --f-green: #35501a; --d-green: #86b856;
+  --t-blue: #d3e5ef; --f-blue: #183347; --d-blue: #5b97bd;
+
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Apple Color Emoji", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191919;
+    --text: rgba(255, 255, 255, 0.81);
+    --muted: rgba(255, 255, 255, 0.5);
+    --faint: rgba(255, 255, 255, 0.3);
+    --line: rgba(255, 255, 255, 0.094);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --hover: rgba(255, 255, 255, 0.055);
+    --hover-soft: rgba(255, 255, 255, 0.03);
+    --pop: #252525;
+    --pop-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 3px 6px, rgba(0, 0, 0, 0.45) 0 9px 24px;
+    --card: #252525;
+    --card-shadow: rgba(255, 255, 255, 0.07) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 2px 4px;
+    --callout-bg: #232323;
+
+    --t-gray: #3f4245;
+    --t-coral: rgba(229, 130, 131, 0.26);
+    --t-yellow: rgba(242, 228, 157, 0.2);
+    --t-green: rgba(206, 231, 170, 0.2);
+    --t-blue: #27405a;
+
+    --f-gray: rgba(255, 255, 255, 0.86);
+    --f-coral: var(--f-gray);
+    --f-yellow: var(--f-gray);
+    --f-green: var(--f-gray);
+    --f-blue: var(--f-gray);
+
+    --d-gray: #8f8f8f;
+    --d-coral: #e58283;
+    --d-yellow: #f2e49d;
+    --d-green: #cee7aa;
+    --d-blue: #5ea7d8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191919;
+  --text: rgba(255, 255, 255, 0.81);
+  --muted: rgba(255, 255, 255, 0.5);
+  --faint: rgba(255, 255, 255, 0.3);
+  --line: rgba(255, 255, 255, 0.094);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --hover: rgba(255, 255, 255, 0.055);
+  --hover-soft: rgba(255, 255, 255, 0.03);
+  --pop: #252525;
+  --pop-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 3px 6px, rgba(0, 0, 0, 0.45) 0 9px 24px;
+  --card: #252525;
+  --card-shadow: rgba(255, 255, 255, 0.07) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 2px 4px;
+  --callout-bg: #232323;
+
+  --t-gray: #3f4245;
+  --t-coral: rgba(229, 130, 131, 0.26);
+  --t-yellow: rgba(242, 228, 157, 0.2);
+  --t-green: rgba(206, 231, 170, 0.2);
+  --t-blue: #27405a;
+
+  --f-gray: rgba(255, 255, 255, 0.86);
+  --f-coral: var(--f-gray);
+  --f-yellow: var(--f-gray);
+  --f-green: var(--f-gray);
+  --f-blue: var(--f-gray);
+
+  --d-gray: #8f8f8f;
+  --d-coral: #e58283;
+  --d-yellow: #f2e49d;
+  --d-green: #cee7aa;
+  --d-blue: #5ea7d8;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(35, 131, 226, 0.28); }
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; }
+code { font-family: var(--mono); font-size: 0.88em; }
+:focus-visible { outline: 2px solid rgba(35, 131, 226, 0.6); outline-offset: 1px; border-radius: 4px; }
+.i { width: 14px; height: 14px; flex: none; display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 24px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  z-index: 50;
+  font-size: 14px;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Toast: quiet bottom-right notice (no browser alert/confirm/prompt) */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--pop);
+  box-shadow: var(--pop-shadow);
+  color: #d44c47;
+  font-size: 14px;
+}
+.toast.calm { color: var(--muted); }
+.toast button { height: 26px; padding: 0 8px; border-radius: 4px; color: var(--text); }
+.toast button:hover { background: var(--hover); }
+
+/* Short Notion-style banner; icon overlaps bottom edge by half */
+.banner {
+  position: relative;
+  height: clamp(148px, 16vw, 212px);
+  overflow: hidden;
+  background: var(--banner);
+}
+.banner img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 92%;
+  max-width: 1320px;
+  height: 100%;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.banner ~ .page .page-icon {
+  position: relative;
+  z-index: 1;
+  margin-top: -52px;
+}
+
+/* Page canvas: exact LinkedIn Ghostwriter proportions */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 72px 104px;
+}
+.page-icon {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 44px 0 0 -4px;
+  font-size: 84px;
+  line-height: 104px;
+  user-select: none;
+}
+.title {
+  margin: 16px 0 6px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* What to say in Chat: one clean Notion line of clickable prompt chips */
+.say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.say-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.14s ease;
+}
+.say-btn:hover { background: rgba(55, 53, 47, 0.11); }
+.say-btn[data-copied] { background: var(--t-green); color: var(--f-green); }
+
+/* Notion callout for example notice (only visible while sample entries exist) */
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 12px 15px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+  font-size: 14px;
+  color: var(--muted);
+}
+.callout-icon { flex: none; font-size: 16px; line-height: 1.4; }
+.callout p { margin: 0; }
+.callout strong { color: var(--text); font-weight: 600; }
+.callout code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Notion database views bar */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tab:hover { background: var(--hover); }
+.tab[aria-selected="true"] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 500;
+}
+.views-meta {
+  margin-left: 8px;
+  color: var(--faint);
+  font-size: 13px;
+}
+.views-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--btn-accent);
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.12);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.profile-btn:hover { background: var(--btn-accent-hover); }
+.guide-link {
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.guide-link:hover { background: var(--hover); color: var(--text); }
+
+/* Notion tags & status pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--tb);
+  color: var(--tf);
+  font-size: 12.5px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.k-gray { --tb: var(--t-gray); --tf: var(--f-gray); --td: var(--d-gray); }
+.k-blue { --tb: var(--t-blue); --tf: var(--f-blue); --td: var(--d-blue); }
+.k-yellow { --tb: var(--t-yellow); --tf: var(--f-yellow); --td: var(--d-yellow); }
+.k-green { --tb: var(--t-green); --tf: var(--f-green); --td: var(--d-green); }
+.k-coral { --tb: var(--t-coral); --tf: var(--f-coral); --td: var(--d-coral); }
+
+/* Inline Notion status select pill */
+.status-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 11px;
+  background: var(--tb);
+  color: var(--tf);
+  transition: filter 0.14s ease;
+}
+.status-pill:hover { filter: brightness(0.96); }
+.status-pill::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--td);
+  pointer-events: none;
+}
+.status-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 3px 22px 3px 20px;
+  cursor: pointer;
+}
+.status-select option {
+  background: var(--pop);
+  color: var(--text);
+}
+.status-caret {
+  position: absolute;
+  right: 7px;
+  width: 11px;
+  height: 11px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* View 1: Plain Notion database table (borderless, crisp bottom hairlines) */
+.tbl-scroll { overflow-x: auto; }
+table.db {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.db th {
+  height: 34px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+.db th:first-child,
+.db td:first-child { padding-left: 2px; }
+.db th:last-child,
+.db td:last-child { padding-right: 2px; }
+.db td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.db tbody tr:hover { background: var(--hover-soft); }
+
+.cell-client-name {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.cell-client-contact {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cell-date {
+  display: block;
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.blocker-text {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.blocker-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--d-yellow);
+  flex: none;
+}
+.none-val { color: var(--faint); font-size: 13.5px; }
+
+.open-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.doc-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.doc-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.doc-link.muted { color: var(--muted); font-weight: 400; }
+
+.row-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: var(--faint);
+  flex: none;
+}
+.row-copy-btn:hover { background: var(--hover); color: var(--text); }
+.row-copy-btn[data-copied] { color: var(--d-green); background: var(--t-green); }
+
+/* View 2: Notion Gallery Cards */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  padding-top: 4px;
+}
+.g-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 16px 14px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.g-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.g-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.g-sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.g-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.g-date { color: var(--muted); font-size: 12.5px; }
+.g-blocker {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.g-blocker-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.g-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.empty {
+  margin: 14px 2px;
+  color: var(--faint);
+  font-size: 14px;
+}
+.empty code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Bottom Notion-style Prompts & Workspace Structure section */
+.howto {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.howto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+.howto h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.howto-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+.howto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.howto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.howto-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.howto-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.prompt-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: var(--callout-bg);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  transition: background-color 0.14s ease;
+}
+.prompt-pill:hover { background: var(--hover); }
+.prompt-pill[data-copied] { background: var(--t-green); color: var(--f-green); }
+.prompt-pill mark {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--t-blue);
+  color: var(--f-blue);
+}
+.copy-mark {
+  flex: none;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.prompt-pill[data-copied] .copy-mark { color: var(--f-green); }
+
+.folders-box {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--callout-bg);
+}
+.folders-box h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.folder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.folder-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12.5px;
+}
+.folder-list code {
+  color: var(--text);
+  font-size: 12px;
+}
+.folder-list span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.folders-foot {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 12px;
+}
+
+@media (max-width: 1040px) {
+  .page { padding: 0 40px 88px; }
+}
+@media (max-width: 820px) {
+  .howto-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .views-meta { display: none; }
+}
+@media (max-width: 640px) {
+  .page { padding: 0 18px 72px; }
+  .title { font-size: 32px; }
+  .banner { height: clamp(96px, 24vw, 120px); }
+  .banner ~ .page .page-icon {
+    width: 80px;
+    height: 80px;
+    margin-top: -40px;
+    font-size: 64px;
+    line-height: 80px;
+  }
+  .howto-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}
+
+

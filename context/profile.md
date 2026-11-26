@@ -1,21 +1,19 @@
 ---
-example_id: client-update-writer-demo-v1
+example_id: client-update-writer-demo-v2
 ---
 
 # Profile
 
-Who I am and how I write. Below is an example setup. Say "Set me up." in Chat to replace it with yours, or edit it directly.
+Who I am and my default writing style. Below is a built-in example. Say "Set me up." in Chat to replace it with yours, or edit it directly.
 
 ## My work
 
-I'm Sam, a freelance marketing consultant. I help small software businesses with campaigns and landing pages. I write regular updates so clients know what's been done, what we're learning, and what I need from them.
+I run social media management for growing brands—planning content, publishing posts and Reels, reporting weekly performance, and coordinating approvals with founders and marketing leads.
 
-## Writing preferences
+## Default writing preferences
 
-* Write in English, in my voice.
-* Be warm, direct, and specific. Use everyday words.
-* Lead with what matters to the client. Explain figures in context.
-* Use short paragraphs; use a list when it makes the update easier to read.
-* Say when something is uncertain. Don't dress up mixed results.
-* Make requests clear without sounding pushy.
-* Avoid hype, generic openings, and unnecessary marketing jargon.
+* Plain language. Facts before opinions.
+* Keep updates short, scannable, and honest about what the numbers show.
+* Separate completed work, next week's plans, and items needing input.
+* Avoid agency fluff, filler openings, and unverified claims about what caused a metric change.
+* Follow each client's own `profile.md` whenever it calls for a different tone or structure.

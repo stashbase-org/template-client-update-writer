@@ -1,46 +1,57 @@
 # Client Update Writer
 
-Keeping clients informed means bringing together work notes, reports, product details, and past conversations. Every new update can mean explaining the same background and writing preferences again.
+One folder per client. Clear updates without mixing accounts.
 
-This project keeps that context ready. Give the Agent your latest material and it helps you write a clear update in your voice: campaign progress, results, a delivery, or a product change. Each client's background and previous updates stay available for the next one.
+Keeping multiple clients informed means juggling different voices, channels, reports, and pending approvals. Instead of re-explaining each account every week—or risking mixed-up numbers and tone—this workspace isolates every client's profile, source material, and update history in its own folder under `clients/<client>/`.
 
 ## Getting started
 
 Open this project in StashBase and tell the Agent:
 
-1. **"Set me up."** It asks about your work, your first client, and how you usually write to them, one question at a time. If you have an old update, share it as a style reference.
-2. **"Write this week's update for BrightDesk from these notes."** Paste your notes or add a report to the client's references folder. The Agent reads their background and relevant past updates, asks for any essential missing details, then writes and saves one version.
-3. **"Make it shorter and bring the request to the top."** It edits the same update. Tell it when a preference should apply to future writing too.
-4. **"Add another client."** Give it what you already know. It keeps their background, source material, and updates separate.
+1. **"Set me up."** It asks about your work, your first client, and how you usually write to them—one question at a time—then safely clears the built-in examples while preserving any real files you've added.
+2. **"Write this week's update for Roam Coffee from these notes."** Paste your notes or drop reports into `clients/<client>/references/`. The Agent reads only that client's folder, writes one ready-to-send version in their preferred structure and tone, saves it under `clients/<client>/updates/`, and syncs the dashboard.
+3. **"Make it shorter and put what needs approval first."** It edits the same draft and checks whether you want to save that style preference as the client's default going forward.
+4. **"Sent to Roam Coffee."** or **"Roam Coffee replied: cup photos sent."** It updates the client's status and pending blockers on the dashboard and logs substantive replies in their `references/` folder.
+5. **"Add a client: Kite Labs."** Share what you know. The Agent sets up a dedicated folder and dashboard card so accounts stay completely separate.
 
-The template comes with a fictional example: Sam, a marketing consultant helping BrightDesk bring in demo requests. It includes client background, notes from two weeks, and two email drafts showing how the second update follows the first. All example names and figures are invented. Setup replaces the example with yours and preserves your own files.
+### Built-in examples
 
-## Quick guide
+The template ships with two contrasting fictional clients so you can see how "one folder per client" works in practice:
 
-Open [the quick guide](index.html) for setup, instructions you can copy into Chat, and a map of your files. While the fictional example is present, it also links to the client background, source notes, and both drafts.
+* **Roam Coffee** (`clients/roam-coffee/`): a specialty coffee brand on Instagram, written for Maya (founder)—short, direct, and leading with **Need from you**.
+* **Kite Labs** (`clients/kite-labs/`): a B2B software company on LinkedIn, written for David (Head of Growth)—formal, data-first, no casual openings, leading with **Results**.
+
+All example names, metrics, and notes are invented. Saying **"Set me up."** removes only the verified example files and example dashboard cards, leaving your own files untouched.
+
+## Client Dashboard
+
+Open [the Client Dashboard](index.html) for an interactive Notion-style overview of every client:
+
+* **One-line Chat prompts** under the title (plus a full **Prompts & workflow** reference below)—click any prompt to copy it straight into Chat.
+* **Clients table & Gallery views** showing channel, contact, reporting preferences, weekly status (`Not started`, `Draft ready`, `Waiting approval`, `Sent`), last updated date, and anything currently **Waiting on client**.
+* **Inline status switching** directly on the page—saved to `assets/clients.json` via StashBase—plus one-click links to each client's `profile.md` and latest update, and a per-client button to copy that client's weekly update prompt.
+* **Automatic sync**: the Agent updates `assets/clients.json` whenever you add a client, write or edit an update, save a standing preference, mark an update sent, or log a reply.
 
 ## Make it yours
 
-* **Your work and writing style:** edit `context/profile.md`, or tell the Agent.
-* **Your clients:** each has a background file in `context/clients/`, including the intended reader, goals, and preferences.
-* **Your material:** add reports, meeting notes, or product information to the matching folder in `references/`, or paste them in Chat.
-* **Your updates:** open the matching folder in `updates/`. Ask for an email, a short message, or another format when you write.
-
-Everything works in Chat. Review the saved copy and send it through your usual channel when you're ready.
+* **Your work and defaults:** edit [context/profile.md](context/profile.md), or tell the Agent.
+* **Each client's brain:** everything for one client lives together in `clients/<client>/`—their `profile.md`, raw `references/`, and `updates/`.
+* **Send on your terms:** review the saved update and send it through your usual email, Slack, or messaging tool, then tell the Agent `"Sent to [client]."` (or flip the status right on the dashboard).
 
 ## Files
 
-* `AGENTS.md`: the Agent's role, task guide, facts, and file rules.
-* `CLAUDE.md`: points Claude to the same instructions.
-* `.gitignore`: keeps local system files out of the repository.
-* `index.html`: a compact usage guide with copyable instructions and example links.
-* `assets/guide.css` and `assets/guide.js`: the guide's appearance and copy buttons.
-* `assets/lucide-LICENSE.txt`: the license for the shared copy icon.
-* `context/profile.md`: your work and shared writing preferences.
-* `context/clients/`: one background file per client.
-* `references/`: original material, grouped by client.
-* `updates/`: your client updates, grouped by client.
-* `workflows/setup.md`: first setup and adding a client.
-* `workflows/write.md`: keeping new material, writing, and revising.
+* `AGENTS.md`: the Agent's role, task table, fact & client-isolation rules, and dashboard sync rules.
+* `CLAUDE.md`: points Claude to `AGENTS.md`.
+* `index.html`: interactive Client Dashboard.
+* `assets/clients.json`: dashboard client list and status data.
+* `assets/banner.svg`: custom header illustration for the dashboard.
+* `assets/dashboard.css` and `assets/dashboard.js`: dashboard layout, Notion-style views, interactive status updates, and copy buttons.
+* `assets/lucide-LICENSE.txt`: ISC license for the Lucide copy icon.
+* `context/profile.md`: your agency or personal background and default writing preferences.
+* `clients/<client>/profile.md`: one client's background, channel, reader, goals, and reporting preferences.
+* `clients/<client>/references/`: original source material for that client (notes, PDFs, exports, client replies).
+* `clients/<client>/updates/`: saved updates for that client (`YYYY-MM-DD-<topic>.md`).
+* `workflows/setup.md`: first setup, safe example cleanup, and adding a client.
+* `workflows/write.md`: storing material, writing, editing with preference confirmation, and marking sent / logging replies.
 
 The copy icon is from [Lucide](https://lucide.dev/icons/copy), under the ISC license.

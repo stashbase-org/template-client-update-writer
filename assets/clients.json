@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "clients": [
+    {
+      "id": "roam-coffee",
+      "name": "Roam Coffee",
+      "channel": "Instagram",
+      "contact": "Maya, founder",
+      "style": ["Approval first", "Short"],
+      "status": "Waiting approval",
+      "lastUpdated": "2026-11-27",
+      "waitingOn": "Summer cup photos by Wednesday noon",
+      "latestUpdate": "2026-11-27-weekly-update.md",
+      "example": true
+    },
+    {
+      "id": "kite-labs",
+      "name": "Kite Labs",
+      "channel": "LinkedIn",
+      "contact": "David, Head of Growth",
+      "style": ["Data first", "Formal"],
+      "status": "Draft ready",
+      "lastUpdated": "2026-11-27",
+      "waitingOn": "",
+      "latestUpdate": "2026-11-27-weekly-update.md",
+      "example": true
+    }
+  ]
+}
